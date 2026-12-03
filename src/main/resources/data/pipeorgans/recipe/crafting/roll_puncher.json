@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PQ ",
+    "ISI"
+  ],
+  "key": {
+    "P": "minecraft:spruce_slab",
+    "Q": "minecraft:writable_book",
+    "I": "#c:ingots/iron",
+    "S": "minecraft:smooth_stone"
+  },
+  "result": {
+    "id": "pipeorgans:roll_puncher",
+    "count": 1
+  }
+}

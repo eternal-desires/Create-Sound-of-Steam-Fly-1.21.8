@@ -1,0 +1,37 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": "pipeorgans:base",
+  "transitional_item": {
+    "id": "pipeorgans:incomplete_bassoon"
+  },
+  "result": {
+    "id": "pipeorgans:bassoon"
+  },
+  "loops": 1,
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "target": "$ingredient",
+      "ingredient": "pipeorgans:brassbound_boot",
+      "results": [
+        "$result"
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "target": "$ingredient",
+      "ingredient": "pipeorgans:brass_reed",
+      "results": [
+        "$result"
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "target": "$ingredient",
+      "ingredient": "pipeorgans:tuning_wire",
+      "results": [
+        "$result"
+      ]
+    }
+  ]
+}

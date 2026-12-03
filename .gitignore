@@ -1,0 +1,7 @@
+build/
+run/
+.gradle/
+.classpath.txt
+*.log
+src/main/resources/assets/
+src/main/resources/pipeorgans_icon.png

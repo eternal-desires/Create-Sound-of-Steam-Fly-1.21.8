@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "#",
+    "S"
+  ],
+  "key": {
+    "#": "create:weathered_iron_block",
+    "S": "pipeorgans:base"
+  },
+  "result": {
+    "id": "pipeorgans:vox_celeste",
+    "count": 1
+  }
+}

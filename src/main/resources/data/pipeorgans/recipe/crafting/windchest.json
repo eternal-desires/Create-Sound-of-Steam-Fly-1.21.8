@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P",
+    "SR",
+    " O"
+  ],
+  "key": {
+    "O": "minecraft:oak_planks",
+    "S": "minecraft:spruce_slab",
+    "R": "minecraft:redstone",
+    "P": "create:fluid_pipe"
+  },
+  "result": {
+    "id": "pipeorgans:windchest",
+    "count": 6
+  }
+}

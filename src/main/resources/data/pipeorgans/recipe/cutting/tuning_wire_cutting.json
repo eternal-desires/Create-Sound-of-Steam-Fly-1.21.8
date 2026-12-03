@@ -1,0 +1,10 @@
+{
+  "type": "create:cutting",
+  "ingredient": "#c:nuggets/copper",
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "pipeorgans:tuning_wire"
+    }
+  ]
+}

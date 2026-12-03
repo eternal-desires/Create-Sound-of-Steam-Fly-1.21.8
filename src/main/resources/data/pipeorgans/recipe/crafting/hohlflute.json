@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P",
+    "S",
+    "C"
+  ],
+  "key": {
+    "P": "minecraft:birch_planks",
+    "S": "minecraft:birch_slab",
+    "C": "pipeorgans:base"
+  },
+  "result": {
+    "id": "pipeorgans:hohlflute",
+    "count": 1
+  }
+}

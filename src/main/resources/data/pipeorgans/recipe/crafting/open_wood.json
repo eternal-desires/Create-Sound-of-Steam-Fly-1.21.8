@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P",
+    "S",
+    "C"
+  ],
+  "key": {
+    "P": "minecraft:mangrove_planks",
+    "S": "minecraft:mangrove_slab",
+    "C": "pipeorgans:base"
+  },
+  "result": {
+    "id": "pipeorgans:open_wood"
+  }
+}

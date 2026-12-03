@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I",
+    "S",
+    "C"
+  ],
+  "key": {
+    "I": "#c:plates/iron",
+    "S": "#c:ingots/iron",
+    "C": "pipeorgans:base"
+  },
+  "result": {
+    "id": "pipeorgans:rohrflote",
+    "count": 1
+  }
+}

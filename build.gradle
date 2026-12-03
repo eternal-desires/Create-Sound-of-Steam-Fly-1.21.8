@@ -1,0 +1,225 @@
+plugins {
+    id 'java-library'
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+group = maven_group
+version = "${mod_version}+fly-mc${mc_line}"
+
+base {
+    archivesName = archives_base_name
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/' }
+    maven {
+        name = 'ParchmentMC'
+        url = 'https://maven.parchmentmc.org'
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth maven'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup('maven.modrinth')
+        }
+    }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/pipeorgans.accesswidener')
+    mods {
+        pipeorgans {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'pipeorgans_test'
+        enableGameTests = true
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            // Datagen does not run on Fabric: the generated resources of the original jar are used
+            exclude 'com/finchy/pipeorgans/data/**'
+            exclude 'com/finchy/pipeorgans/content/noteLink/NoteLinkGenerator.java'
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${minecraft_version}:${parchment_version}@zip")
+    }
+
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    modImplementation "maven.modrinth:create-fly:${create_fabric_version}"
+
+    // Forge Config API Port (the configs use NeoForge's config API) is nested in the jar
+    modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
+    include "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forgeconfigapiport_version}"
+
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs.addAll(['-Xmaxerrs', '20000', '-Xmaxwarns', '100'])
+}
+
+tasks.withType(AbstractCopyTask).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+processResources {
+    def modMetadata = [
+            version                     : project.version.toString(),
+            mc_line                     : mc_line,
+            minecraft_dependency_version: minecraft_dependency_version,
+            fabric_loader_version       : fabric_loader_version,
+            create_fabric_version_range : create_fabric_version_range
+    ]
+    inputs.properties(modMetadata)
+    filesMatching('fabric.mod.json') {
+        expand(modMetadata)
+    }
+}
+
+jar {
+    from('LICENSE') { rename { "LICENSE_pipeorgans" } }
+    from('CREDITS.txt')
+}
+
+tasks.register('printCompileClasspath') {
+    def cp = sourceSets.main.compileClasspath
+    def out = layout.projectDirectory.file('.classpath.txt')
+    doLast {
+        out.asFile.text = cp.files.collect { it.absolutePath }.join('\n') + '\n'
+    }
+}
+
+tasks.matching { it.name == 'runClientGameTest' }.configureEach {
+    def flywheelOff = providers.gradleProperty('flywheel_off').map { it.toBoolean() }.getOrElse(false)
+    def configFile = file('build/run/clientGameTest/config/flywheel-client.json')
+    doFirst {
+        delete file('build/run/clientGameTest/world'), file('build/run/clientGameTest/saves'), file('build/run/clientGameTest/screenshots')
+        configFile.parentFile.mkdirs()
+        configFile.text = '{"backend": {"value": "' + (flywheelOff ? 'OFF' : 'DEFAULT') + '"}}'
+    }
+}
+
+// Production runs of the remapped jars with the real Fabric launcher, only registered with -Pprod_run=true.
+//   prodCheck       dedicated server, runs the server checks of the test mod and stops (see POProdServer)
+//   prodServe       dedicated server that builds the showcase scene and waits for one visiting client
+//   prodClientTest  client that runs the client game test; with -Pprod_connect=host:port it visits prodServe instead
+// -Pprod_create=full puts the complete Create Fly jar on the server instead of its server jar without client classes
+if (findProperty('prod_run')?.toString()?.toLowerCase() == 'true') {
+    configurations {
+        prodMods
+        prodCreate
+    }
+    dependencies {
+        prodMods "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+        prodCreate "maven.modrinth:create-fly:${create_fabric_version}"
+    }
+    def createServerJar = file("../prod-libs/create-fly-${create_fabric_version}-server.jar")
+    def serverCreate = findProperty('prod_create')?.toString() == 'full' ? configurations.prodCreate : files(createServerJar)
+
+    def prodTestModJson = tasks.register('prodTestModJson') {
+        def src = file('src/gametest/resources/fabric.mod.json')
+        def out = layout.buildDirectory.file('tmp/prodTestMod/fabric.mod.json')
+        inputs.file(src)
+        outputs.file(out)
+        doLast {
+            def json = new groovy.json.JsonSlurper().parse(src)
+            // The server game test API does not exist in production
+            json.entrypoints.remove('fabric-gametest')
+            out.get().asFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json))
+        }
+    }
+    def gametestJar = tasks.register('gametestJar', Jar) {
+        from(sourceSets.gametest.output) {
+            exclude 'fabric.mod.json'
+        }
+        from(prodTestModJson)
+        archiveClassifier = 'gametest-dev'
+        destinationDirectory = layout.buildDirectory.dir('devlibs')
+    }
+    def remapGametestJar = tasks.register('remapGametestJar', net.fabricmc.loom.task.RemapJarTask) {
+        inputFile = gametestJar.flatMap { it.archiveFile }
+        archiveClassifier = 'gametest'
+        addNestedDependencies = false
+        // The test classes reference Minecraft members through the mod's classes, which need to be known for remapping
+        classpath.from(tasks.named('jar'))
+        destinationDirectory = layout.buildDirectory.dir('prod-gametest')
+    }
+
+    ['prodCheck': 'check', 'prodServe': 'serve'].each { taskName, mode ->
+        tasks.register(taskName, net.fabricmc.loom.task.prod.ServerProductionRunTask) {
+            installerVersion = '1.1.0'
+            mods.from(tasks.named('remapJar'))
+            mods.from(remapGametestJar)
+            mods.from(configurations.prodMods)
+            mods.from(serverCreate)
+            def dir = file("run/${taskName}")
+            runDir = dir
+            jvmArgs.add("-Dpipeorgans.prodcheck=${mode}")
+            programArgs.add('nogui')
+            doFirst {
+                delete file("${dir}/world"), file("${dir}/pipeorgans-prodcheck.txt")
+                dir.mkdirs()
+                file("${dir}/eula.txt").text = 'eula=true'
+                file("${dir}/server.properties").text = ['online-mode=false', 'level-type=flat', 'spawn-protection=0', 'max-tick-time=-1', 'view-distance=8', ''].join(System.lineSeparator())
+            }
+            doLast {
+                def report = file("${dir}/pipeorgans-prodcheck.txt")
+                if (!report.exists() || !report.text.startsWith('PASS')) {
+                    throw new GradleException('Production check failed: ' + (report.exists() ? report.text : 'no report was written'))
+                }
+                println report.text
+            }
+        }
+    }
+
+    tasks.register('prodClientTest', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+        mods.from(tasks.named('remapJar'))
+        mods.from(remapGametestJar)
+        mods.from(configurations.prodMods)
+        mods.from(configurations.prodCreate)
+        def dir = file('run/prodClientTest')
+        runDir = dir
+        jvmArgs.add('-Dfabric.client.gametest')
+        def connect = findProperty('prod_connect')?.toString()
+        if (connect != null) {
+            jvmArgs.add("-Dpipeorgans.clienttest.connect=${connect}")
+            jvmArgs.add('-Dfabric.client.gametest.disableNetworkSynchronizer=true')
+        } else {
+            // A production client has no dedicated server classes to start one in its own process
+            jvmArgs.add('-Dpipeorgans.clienttest.skipServer=true')
+        }
+        doFirst {
+            delete file("${dir}/saves"), file("${dir}/screenshots")
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "D D",
+    "D D",
+    "DDD"
+  ],
+  "key": {
+    "D": "minecraft:dark_oak_planks"
+  },
+  "result": {
+    "id": "pipeorgans:dark_oak_boot",
+    "count": 6
+  }
+}

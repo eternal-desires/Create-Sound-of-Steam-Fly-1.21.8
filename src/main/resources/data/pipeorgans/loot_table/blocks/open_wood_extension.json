@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:block",
+  "pools": [],
+  "random_sequence": "pipeorgans:blocks/open_wood_extension"
+}

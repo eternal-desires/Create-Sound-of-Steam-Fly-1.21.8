@@ -1,0 +1,9 @@
+{
+  "type": "create:splashing",
+  "ingredient": "pipeorgans:vox_celeste",
+  "results": [
+    {
+      "id": "pipeorgans:viola"
+    }
+  ]
+}

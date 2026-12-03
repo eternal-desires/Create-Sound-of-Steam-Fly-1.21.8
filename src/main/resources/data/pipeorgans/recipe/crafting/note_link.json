@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "T": "create:transmitter",
+    "Z": "#c:ingots/zinc",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    "T",
+    "Z",
+    "W"
+  ],
+  "result": {
+    "id": "pipeorgans:note_link"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "create:haunting",
+  "ingredient": "create:steam_whistle",
+  "results": [
+    {
+      "id": "pipeorgans:haunted_whistle"
+    }
+  ]
+}

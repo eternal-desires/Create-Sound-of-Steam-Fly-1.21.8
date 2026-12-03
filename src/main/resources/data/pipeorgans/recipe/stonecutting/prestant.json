@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "pipeorgans:diapason",
+  "result": {
+    "count": 1,
+    "id": "pipeorgans:prestant"
+  }
+}

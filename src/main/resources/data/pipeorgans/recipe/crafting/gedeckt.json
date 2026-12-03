@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P",
+    "S",
+    "C"
+  ],
+  "key": {
+    "P": "minecraft:spruce_planks",
+    "S": "minecraft:spruce_slab",
+    "C": "pipeorgans:base"
+  },
+  "result": {
+    "id": "pipeorgans:gedeckt",
+    "count": 1
+  }
+}

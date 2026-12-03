@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "target": "pipeorgans:dark_oak_boot",
+  "ingredient": "#c:nuggets/brass",
+  "results": [
+    {
+      "id": "pipeorgans:brassbound_boot"
+    }
+  ]
+}

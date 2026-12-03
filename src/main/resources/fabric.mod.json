@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "pipeorgans",
+  "version": "${version}",
+  "name": "Create: Sound of Steam",
+  "description": "Adds pipe organs to Create. Unofficial Fabric port for Create Fly on Minecraft ${mc_line}.",
+  "authors": ["FinchyMcFinch", "Deanosaur75"],
+  "contributors": ["The Sound of Steam Development Team"],
+  "contact": {
+    "sources": "https://github.com/CSOS-Team/SoundOfSteam",
+    "homepage": "https://modrinth.com/mod/create-sound-of-steam"
+  },
+  "license": "MIT (code), All Rights Reserved (assets)",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.finchy.pipeorgans.PipeOrgans"],
+    "client": ["com.finchy.pipeorgans.PipeOrgansClient"]
+  },
+  "mixins": [
+    "pipeorgans.mixins.json"
+  ],
+  "accessWidener": "pipeorgans.accesswidener",
+  "depends": {
+    "minecraft": "${minecraft_dependency_version}",
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": "*",
+    "create": "${create_fabric_version_range}",
+    "java": ">=21"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "create:deploying",
+  "target": "pipeorgans:copper_boot",
+  "ingredient": "#c:nuggets/iron",
+  "results": [
+    {
+      "id": "pipeorgans:reinforced_copper_boot"
+    }
+  ]
+}

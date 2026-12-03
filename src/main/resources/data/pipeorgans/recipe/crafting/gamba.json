@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I",
+    "S",
+    "C"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "S": "#c:plates/iron",
+    "C": "pipeorgans:base"
+  },
+  "result": {
+    "id": "pipeorgans:gamba",
+    "count": 1
+  }
+}

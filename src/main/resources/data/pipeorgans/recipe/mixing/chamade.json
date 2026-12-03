@@ -1,0 +1,13 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    "#c:plates/iron",
+    "pipeorgans:trompette"
+  ],
+  "heat_requirement": "heated",
+  "results": [
+    {
+      "id": "pipeorgans:chamade"
+    }
+  ]
+}

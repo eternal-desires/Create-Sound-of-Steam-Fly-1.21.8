@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pipeorgans_test",
+  "version": "1.0.0",
+  "name": "Create: Sound of Steam Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.finchy.pipeorgans.test.POGameTests"
+    ],
+    "fabric-client-gametest": [
+      "com.finchy.pipeorgans.test.POClientTest"
+    ],
+    "main": [
+      "com.finchy.pipeorgans.test.POProdServer"
+    ]
+  },
+  "depends": {
+    "pipeorgans": "*"
+  }
+}

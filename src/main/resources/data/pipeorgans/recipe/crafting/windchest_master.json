@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " OZ",
+    "SRZ",
+    " OZ"
+  ],
+  "key": {
+    "O": "minecraft:oak_planks",
+    "S": "minecraft:spruce_slab",
+    "R": "minecraft:redstone",
+    "Z": "#c:ingots/zinc"
+  },
+  "result": {
+    "id": "pipeorgans:windchest_master",
+    "count": 1
+  }
+}

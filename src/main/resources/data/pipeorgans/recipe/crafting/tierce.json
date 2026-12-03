@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "Z",
+    "Z",
+    "C"
+  ],
+  "key": {
+    "Z": "#c:ingots/gold",
+    "C": "pipeorgans:base"
+  },
+  "result": {
+    "id": "pipeorgans:tierce"
+  }
+}

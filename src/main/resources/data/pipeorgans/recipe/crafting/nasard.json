@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "Z",
+    "Z",
+    "C"
+  ],
+  "key": {
+    "Z": "#c:ingots/copper",
+    "C": "pipeorgans:base"
+  },
+  "result": {
+    "id": "pipeorgans:nasard",
+    "count": 1
+  }
+}

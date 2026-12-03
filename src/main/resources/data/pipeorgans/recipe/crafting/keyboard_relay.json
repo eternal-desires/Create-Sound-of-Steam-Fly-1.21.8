@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TR",
+    "IP",
+    " C"
+  ],
+  "key": {
+    "T": "create:transmitter",
+    "C": "create:brass_casing",
+    "R": "minecraft:redstone",
+    "I": "#c:ingots/iron",
+    "P": "create:precision_mechanism"
+  },
+  "result": {
+    "id": "pipeorgans:keyboard_relay",
+    "count": 1
+  }
+}

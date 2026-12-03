@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "#",
+    "S"
+  ],
+  "key": {
+    "#": "create:industrial_iron_block",
+    "S": "pipeorgans:base"
+  },
+  "result": {
+    "id": "pipeorgans:viola",
+    "count": 1
+  }
+}

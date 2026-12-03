@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "compatibilityLevel": "JAVA_21",
+  "package": "com.finchy.pipeorgans.mixin",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "BoilerDataEvaluateMixin",
+    "FanUpdateWindchestMixin",
+    "RedstoneLinkNetworkHandlerMixin",
+    "WhistleBlockMixin"
+  ],
+  "client": [
+    "SoundLibraryMixin",
+    "client.WhistleAnimationBehaviourMixin",
+    "client.WhistleAudioBehaviourMixin"
+  ]
+}
